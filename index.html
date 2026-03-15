@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Table Js</title>
+  <style>
+    table,td {
+      border: 1px solid #000;
+    }
+  </style>
+</head>
+<body>
+  <input type="text" placeholder="enter number of row" id="rows">
+  <input type="text" placeholder="columns" id="cols">
+  <button>Create Table</button>
+  <script>
+    let roswInput = document.getElementById('rows');
+    let colsInput = document.getElementById('cols');
+    let btn = document.querySelector('button');
+
+    btn.addEventListener('click', createTable);
+
+    function createTable() {
+      let body = document.body;
+      let table = document.createElement('table');
+
+      for(var i = 0; i < 2; i++) {
+      let tr = document.createElement('tr');
+      table.appendChild(tr);
+
+      for(var j = 0; j < 2; j++) {
+        let td = document.createElement('td');
+        let txt = document.createTextNode('item txt')
+        td.appendChild(txt);
+        tr.appendChild(td);
+      }
+    }
+
+    body.appendChild(table);
+  }
+  </script>
+</body>
+</html>
